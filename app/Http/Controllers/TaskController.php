@@ -47,4 +47,36 @@ class TaskController extends Controller
         return redirect()->route('tasks.index')
             ->with('success', 'Task created successfully.');
     }
+
+    public function edit(Task $task)
+    {
+        $categories = Category::all();
+
+        return view('tasks.edit', compact('task', 'categories'));
+    }
+
+    public function update(Request $request, Task $task)
+    {
+        $request->validate([
+            'title' => 'required|max:255',
+            'description' => 'nullable',
+            'status' => 'required',
+            'priority' => 'required',
+            'due_date' => 'nullable|date',
+            'category_id' => 'required'
+        ]);
+
+        $task->update($request->all());
+
+        return redirect()->route('tasks.index')
+            ->with('success', 'Task updated successfully.');
+    }
+
+    public function destroy(Task $task)
+    {
+        $task->delete();
+
+        return redirect()->route('tasks.index')
+            ->with('success', 'Task deleted successfully.');
+    }
 }
