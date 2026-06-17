@@ -9,9 +9,23 @@ use Illuminate\Support\Facades\Auth;
 
 class TaskController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $tasks = Task::with(['category', 'user'])->get();
+        $tasks = Task::with([
+            'category',
+            'user',
+            'comments.user'
+        ]);
+
+        if (!auth()->user()->isAdmin()) {
+            $tasks->where('user_id', auth()->id());
+        }
+
+        if ($request->status) {
+            $tasks->where('status', $request->status);
+        }
+
+        $tasks = $tasks->get();
 
         return view('tasks.index', compact('tasks'));
     }
@@ -50,6 +64,11 @@ class TaskController extends Controller
 
     public function edit(Task $task)
     {
+        if (!auth()->user()->isAdmin() &&
+            $task->user_id != auth()->id()) {
+            abort(403);
+        }
+
         $categories = Category::all();
 
         return view('tasks.edit', compact('task', 'categories'));
@@ -57,6 +76,11 @@ class TaskController extends Controller
 
     public function update(Request $request, Task $task)
     {
+        if (!auth()->user()->isAdmin() &&
+            $task->user_id != auth()->id()) {
+            abort(403);
+        }
+
         $request->validate([
             'title' => 'required|max:255',
             'description' => 'nullable',
@@ -74,6 +98,11 @@ class TaskController extends Controller
 
     public function destroy(Task $task)
     {
+        if (!auth()->user()->isAdmin() &&
+            $task->user_id != auth()->id()) {
+            abort(403);
+        }
+
         $task->delete();
 
         return redirect()->route('tasks.index')

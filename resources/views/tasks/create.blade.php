@@ -1,75 +1,156 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Create Task</title>
-</head>
-<body>
+<x-layouts::app :title="__('Create Task')">
 
-<h1>Create Task</h1>
+<div class="p-6 max-w-3xl mx-auto">
 
-<form action="{{ route('tasks.store') }}" method="POST">
+    <div class="flex justify-between items-center mb-6">
 
-    @csrf
+        <h1 class="text-3xl font-bold">
+            Create Task
+        </h1>
 
-    <label>Title</label>
-    <br>
-    <input type="text" name="title">
-    <br><br>
+        <div class="flex gap-3">
 
-    <label>Description</label>
-    <br>
-    <textarea name="description"></textarea>
-    <br><br>
+            <a href="{{ route('dashboard') }}"
+               class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded">
+                Dashboard
+            </a>
 
-    <label>Status</label>
-    <br>
-    <select name="status">
-        <option value="Pending">Pending</option>
-        <option value="Completed">Completed</option>
-    </select>
-    <br><br>
+            <a href="{{ route('tasks.index') }}"
+               class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+                Tasks
+            </a>
 
-    <label>Priority</label>
-    <br>
-    <select name="priority">
-        <option value="Low">Low</option>
-        <option value="Medium">Medium</option>
-        <option value="High">High</option>
-    </select>
-    <br><br>
+        </div>
 
-    <label>Due Date</label>
-    <br>
-    <input type="date" name="due_date">
-    <br><br>
+    </div>
 
-    <label>Category</label>
-    <br>
-    <select name="category_id">
+    <div class="bg-white dark:bg-neutral-900 rounded-lg shadow p-6">
 
-        @foreach($categories as $category)
+        <form action="{{ route('tasks.store') }}" method="POST">
 
-            <option value="{{ $category->id }}">
-                {{ $category->name }}
-            </option>
+            @csrf
 
-        @endforeach
+            <div class="mb-4">
 
-    </select>
+                <label class="block mb-2 font-semibold">
+                    Title
+                </label>
 
-    <br><br>
+                <input type="text"
+                       name="title"
+                       class="w-full border rounded p-2 text-black">
 
-    <button type="submit">
-        Save Task
-    </button>
+            </div>
 
-</form>
+            <div class="mb-4">
 
-<br>
+                <label class="block mb-2 font-semibold">
+                    Description
+                </label>
 
-<a href="{{ route('tasks.index') }}">
-    Back
-</a>
+                <textarea name="description"
+                          rows="4"
+                          class="w-full border rounded p-2 text-black"></textarea>
 
-</body>
-</html>
+            </div>
+
+            <div class="mb-4">
+
+                <label class="block mb-2 font-semibold">
+                    Status
+                </label>
+
+                <select name="status"
+                        class="w-full border rounded p-2 text-black">
+
+                    <option value="Pending">
+                        Pending
+                    </option>
+
+                    <option value="Completed">
+                        Completed
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label class="block mb-2 font-semibold">
+                    Priority
+                </label>
+
+                <select name="priority"
+                        class="w-full border rounded p-2 text-black">
+
+                    <option value="Low">
+                        Low
+                    </option>
+
+                    <option value="Medium">
+                        Medium
+                    </option>
+
+                    <option value="High">
+                        High
+                    </option>
+
+                </select>
+
+            </div>
+
+            <div class="mb-4">
+
+                <label class="block mb-2 font-semibold">
+                    Due Date
+                </label>
+
+                <input type="date"
+                       name="due_date"
+                       class="w-full border rounded p-2 text-black">
+
+            </div>
+
+            <div class="mb-6">
+
+                <label class="block mb-2 font-semibold">
+                    Category
+                </label>
+
+                <select name="category_id"
+                        class="w-full border rounded p-2 text-black">
+
+                    @foreach($categories as $category)
+
+                        <option value="{{ $category->id }}">
+                            {{ $category->name }}
+                        </option>
+
+                    @endforeach
+
+                </select>
+
+            </div>
+
+            <div class="flex gap-3">
+
+                <button type="submit"
+                        class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
+                    Save Task
+                </button>
+
+                <a href="{{ route('tasks.index') }}"
+                   class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</x-layouts::app>

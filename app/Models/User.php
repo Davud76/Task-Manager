@@ -63,4 +63,17 @@ class User extends Authenticatable
     {
         return $this->hasMany(Task::class);
     }
+
+    public function comments()
+    {
+        return $this->hasMany(TaskComment::class);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+    
 }
+
+

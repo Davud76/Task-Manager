@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Models;
-
+use App\Models\TaskComment;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 
@@ -27,5 +27,10 @@ class Task extends Model
     public function category()
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function comments()
+    {
+        return $this->hasMany(TaskComment::class);
     }
 }

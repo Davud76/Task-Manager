@@ -1,112 +1,167 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Task</title>
-</head>
-<body>
+<x-layouts::app :title="__('Edit Task')">
 
-<h1>Edit Task</h1>
+<div class="p-6 max-w-3xl mx-auto">
 
-<form action="{{ route('tasks.update', $task) }}" method="POST">
+    <div class="flex justify-between items-center mb-6">
 
-    @csrf
-    @method('PUT')
+        <h1 class="text-3xl font-bold">
+            Edit Task
+        </h1>
 
-    <label>Title</label>
-    <br>
-    <input type="text"
-           name="title"
-           value="{{ $task->title }}">
-    <br><br>
+        <div class="flex gap-3">
 
-    <label>Description</label>
-    <br>
-    <textarea name="description">{{ $task->description }}</textarea>
-    <br><br>
+            <a href="{{ route('dashboard') }}"
+               class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded">
+                Dashboard
+            </a>
 
-    <label>Status</label>
-    <br>
+            <a href="{{ route('tasks.index') }}"
+               class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">
+                Tasks
+            </a>
 
-    <select name="status">
+        </div>
 
-        <option value="Pending"
-            {{ $task->status == 'Pending' ? 'selected' : '' }}>
-            Pending
-        </option>
+    </div>
 
-        <option value="Completed"
-            {{ $task->status == 'Completed' ? 'selected' : '' }}>
-            Completed
-        </option>
+    <div class="bg-white dark:bg-neutral-900 rounded-lg shadow p-6">
 
-    </select>
+        <form action="{{ route('tasks.update', $task) }}"
+              method="POST">
 
-    <br><br>
+            @csrf
+            @method('PUT')
 
-    <label>Priority</label>
-    <br>
+            <div class="mb-4">
 
-    <select name="priority">
+                <label class="block mb-2 font-semibold">
+                    Title
+                </label>
 
-        <option value="Low"
-            {{ $task->priority == 'Low' ? 'selected' : '' }}>
-            Low
-        </option>
+                <input type="text"
+                       name="title"
+                       value="{{ $task->title }}"
+                       class="w-full border rounded p-2 text-black">
 
-        <option value="Medium"
-            {{ $task->priority == 'Medium' ? 'selected' : '' }}>
-            Medium
-        </option>
+            </div>
 
-        <option value="High"
-            {{ $task->priority == 'High' ? 'selected' : '' }}>
-            High
-        </option>
+            <div class="mb-4">
 
-    </select>
+                <label class="block mb-2 font-semibold">
+                    Description
+                </label>
 
-    <br><br>
+                <textarea name="description"
+                          rows="4"
+                          class="w-full border rounded p-2 text-black">{{ $task->description }}</textarea>
 
-    <label>Due Date</label>
-    <br>
+            </div>
 
-    <input type="date"
-           name="due_date"
-           value="{{ $task->due_date }}">
+            <div class="mb-4">
 
-    <br><br>
+                <label class="block mb-2 font-semibold">
+                    Status
+                </label>
 
-    <label>Category</label>
-    <br>
+                <select name="status"
+                        class="w-full border rounded p-2 text-black">
 
-    <select name="category_id">
+                    <option value="Pending"
+                        {{ $task->status == 'Pending' ? 'selected' : '' }}>
+                        Pending
+                    </option>
 
-        @foreach($categories as $category)
+                    <option value="Completed"
+                        {{ $task->status == 'Completed' ? 'selected' : '' }}>
+                        Completed
+                    </option>
 
-            <option value="{{ $category->id }}"
-                {{ $task->category_id == $category->id ? 'selected' : '' }}>
+                </select>
 
-                {{ $category->name }}
+            </div>
 
-            </option>
+            <div class="mb-4">
 
-        @endforeach
+                <label class="block mb-2 font-semibold">
+                    Priority
+                </label>
 
-    </select>
+                <select name="priority"
+                        class="w-full border rounded p-2 text-black">
 
-    <br><br>
+                    <option value="Low"
+                        {{ $task->priority == 'Low' ? 'selected' : '' }}>
+                        Low
+                    </option>
 
-    <button type="submit">
-        Update Task
-    </button>
+                    <option value="Medium"
+                        {{ $task->priority == 'Medium' ? 'selected' : '' }}>
+                        Medium
+                    </option>
 
-</form>
+                    <option value="High"
+                        {{ $task->priority == 'High' ? 'selected' : '' }}>
+                        High
+                    </option>
 
-<br>
+                </select>
 
-<a href="{{ route('tasks.index') }}">
-    Back
-</a>
+            </div>
 
-</body>
-</html>
+            <div class="mb-4">
+
+                <label class="block mb-2 font-semibold">
+                    Due Date
+                </label>
+
+                <input type="date"
+                       name="due_date"
+                       value="{{ $task->due_date }}"
+                       class="w-full border rounded p-2 text-black">
+
+            </div>
+
+            <div class="mb-6">
+
+                <label class="block mb-2 font-semibold">
+                    Category
+                </label>
+
+                <select name="category_id"
+                        class="w-full border rounded p-2 text-black">
+
+                    @foreach($categories as $category)
+
+                        <option value="{{ $category->id }}"
+                            {{ $task->category_id == $category->id ? 'selected' : '' }}>
+
+                            {{ $category->name }}
+
+                        </option>
+
+                    @endforeach
+
+                </select>
+
+            </div>
+
+            <div class="flex gap-3">
+                <button type="submit"
+                        class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
+                    Update Task
+                </button>
+
+                <a href="{{ route('tasks.index') }}"
+                   class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</x-layouts::app>

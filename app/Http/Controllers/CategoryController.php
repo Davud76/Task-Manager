@@ -7,28 +7,33 @@ use Illuminate\Http\Request;
 
 class CategoryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+    private function checkAdmin()
+    {
+        if (!auth()->user()->isAdmin()) {
+            abort(403, 'Only administrators can manage categories.');
+        }
+    }
+
     public function index()
     {
+        $this->checkAdmin();
+
         $categories = Category::all();
+
         return view('categories.index', compact('categories'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
+        $this->checkAdmin();
+
         return view('categories.create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
+        $this->checkAdmin();
+
         $request->validate([
             'name' => 'required|max:255',
             'description' => 'nullable'
@@ -40,19 +45,17 @@ class CategoryController extends Controller
             ->with('success', 'Category created successfully.');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Category $category)
     {
+        $this->checkAdmin();
+
         return view('categories.edit', compact('category'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(Request $request, Category $category)
     {
+        $this->checkAdmin();
+
         $request->validate([
             'name' => 'required|max:255',
             'description' => 'nullable'
@@ -64,11 +67,10 @@ class CategoryController extends Controller
             ->with('success', 'Category updated successfully.');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(Category $category)
     {
+        $this->checkAdmin();
+
         $category->delete();
 
         return redirect()->route('categories.index')

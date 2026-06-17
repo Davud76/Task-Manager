@@ -1,37 +1,59 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Create Category</title>
-</head>
-<body>
+<x-layouts::app :title="__('Create Category')">
 
-<h1>Create Category</h1>
+<div class="p-6 max-w-2xl mx-auto">
 
-<form action="{{ route('categories.store') }}" method="POST">
+    <h1 class="text-3xl font-bold mb-6">
+        Create Category
+    </h1>
 
-    @csrf
+    <div class="bg-white dark:bg-neutral-900 rounded-lg shadow p-6">
 
-    <label>Name</label>
-    <br>
-    <input type="text" name="name">
-    <br><br>
+        <form action="{{ route('categories.store') }}" method="POST">
 
-    <label>Description</label>
-    <br>
-    <textarea name="description"></textarea>
-    <br><br>
+            @csrf
 
-    <button type="submit">
-        Save Category
-    </button>
+            <div class="mb-4">
 
-</form>
+                <label class="block mb-2 font-semibold">
+                    Category Name
+                </label>
 
-<br>
+                <input type="text"
+                       name="name"
+                       class="w-full border rounded p-2 text-black">
 
-<a href="{{ route('categories.index') }}">
-    Back to Categories
-</a>
+            </div>
 
-</body>
-</html>
+            <div class="mb-4">
+
+                <label class="block mb-2 font-semibold">
+                    Description
+                </label>
+
+                <textarea name="description"
+                          rows="4"
+                          class="w-full border rounded p-2 text-black"></textarea>
+
+            </div>
+
+            <div class="flex gap-2">
+
+                <button type="submit"
+                        class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded">
+                    Save Category
+                </button>
+
+                <a href="{{ route('categories.index') }}"
+                   class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded">
+                    Back
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</x-layouts::app>
